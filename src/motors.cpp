@@ -44,4 +44,7 @@ void motorSetup(){
     pinMode(pwmaBPin, OUTPUT);
     pinMode(bIn1Pin, OUTPUT);
     pinMode(bIn2Pin, OUTPUT);
+    pinMode(stbyPin, OUTPUT);
+
+    digitalWrite(stbyPin, HIGH);
 }

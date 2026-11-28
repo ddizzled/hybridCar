@@ -1,8 +1,8 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-#define sdaPin 21
-#define sclPin 22
+#define SDA_PIN 21
+#define SCL_PIN 22
 #define mpuAddress 0x68
 
 #define pwmaAPin 33
@@ -18,8 +18,8 @@
 #define loopTimeMicroSec 5000
 #define fallAngleDeg 45.0
 #define gyroThrust 0.98
-#define gainProportional 20.0   // Kp: how hard to push per degree of tilt error
-#define gainIntegral 0.5    // Ki: slowly corrects a steady lean that Kp alone can't fix
-#define gainDerivative 0.8    // Kd: calms the motion so it doesn't overshoot or wobble
+#define gainProportional 40.0   // Kp: how hard to push per degree of tilt error
+#define gainIntegral 0    // Ki: slowly corrects a steady lean that Kp alone can't fix
+#define gainDerivative 0   // Kd: calms the motion so it doesn't overshoot or wobble
 
 #endif

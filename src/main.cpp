@@ -5,12 +5,11 @@
 
 const float targetAngleDegrees = 0.0;
 float gyroOffset = 0;
-float currentAngle = 0;
 unsigned long previousLoopStartTime = 0;
 float rotationSpeedDegPerSec = 0; 
-float integralOutputSum = 0;
 float gyroOffsetDegPerSec = 0;
 float currentAngleDegrees = 0;
+float integralOutputSum = 0.0;
 
 float calculatePid(float angle, float rotationSpeed, float secondsSinceLastLoop) {
     // How far off target are we? Positive = tilted one way, negative = the other
@@ -20,7 +19,7 @@ float calculatePid(float angle, float rotationSpeed, float secondsSinceLastLoop)
     float proportionalPart = gainProportional * error;
 
     // I (Integral): add up error over time, so a small lasting error slowly builds a bigger push
-    float integralOutputSum = integralOutputSum + gainIntegral * error * secondsSinceLastLoop;
+    integralOutputSum = integralOutputSum + gainIntegral * error * secondsSinceLastLoop;
     integralOutputSum = constrain(integralOutputSum, -maxIntegralOutput, maxIntegralOutput);
     float integralPart = integralOutputSum;
 
@@ -38,13 +37,13 @@ void setup(){
     mpuSetup();
 
     Serial.println("Keep the device still: calibrating gyro...");
-    calibrateGyro(gyroOffset);                          // Measure the gyro's resting offset
+    calibrateGyro(gyroOffsetDegPerSec);                          // Measure the gyro's resting offset
 
     // Start the angle estimate from the accelerometer so we begin near the true tilt
     float startingAngle;
     float unusedGyro;
     readSensor(startingAngle, unusedGyro);
-    currentAngle = startingAngle;
+    currentAngleDegrees = startingAngle;
 
     previousLoopStartTime = micros();         // Record the starting time for loop timing
 }
@@ -89,9 +88,6 @@ void loop(){
     driveBothMotors((int)pidOutput);
 
     // ---- Debug: view in Tools > Serial Plotter while tuning ----
-    Serial.print(currentAngleDegrees);
-    Serial.print(",");
-    Serial.println(pidOutput);
 }
 
 /*
